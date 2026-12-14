@@ -60,6 +60,18 @@
             <p>{{ trans('home.feature_frontend') }}</p>
         </div>
         <div>
+            <h3><a href="{{ url('/guide/routing') }}">{{ trans('home.feature_routing_title') }}</a></h3>
+            <p>{{ trans('home.feature_routing') }}</p>
+        </div>
+        <div>
+            <h3><a href="{{ url('/guide/testing') }}">{{ trans('home.feature_testing_title') }}</a></h3>
+            <p>{{ trans('home.feature_testing') }}</p>
+        </div>
+        <div>
+            <h3><a href="{{ url('/guide/http-client') }}">{{ trans('home.feature_http_client_title') }}</a></h3>
+            <p>{{ trans('home.feature_http_client') }}</p>
+        </div>
+        <div>
             <h3><a href="{{ url('/guide/localization') }}">{{ trans('home.feature_localization_title') }}</a></h3>
             <p>{{ trans('home.feature_localization') }}</p>
         </div>

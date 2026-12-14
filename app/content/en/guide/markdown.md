@@ -62,6 +62,27 @@ To keep a link stable when a heading is renamed, declare its ID in the document:
 
 Headings without an explicit ID receive a generated ID. Escape heading titles and IDs when displaying them in a template.
 
+## Article Metadata {#article-metadata}
+
+A document can start with YAML front matter. For example, save this as `app/content/blog/first-post.md`:
+
+```markdown
+---
+title: A first article
+excerpt: An introduction to the site.
+publishedAt: 2026-11-04
+---
+# A first article
+
+Welcome to the site.
+```
+
+`Markdown::render('blog/first-post.md')` returns the parsed mapping in `$document->frontmatter` and renders the body in `$document->html`. Validate the fields and their types in your application before using them. The blog on this site requires a title, excerpt and valid publication date.
+
+The parser accepts a subset of YAML, including mappings, sequences, quoted and plain scalar values, and flow sequences. Unsupported or invalid YAML returns `null` for `frontmatter` and leaves the original source in the rendered document. A document without a front matter block also returns `null`; an empty valid block returns an empty array. Test the fields your application requires rather than assuming a document has valid metadata.
+
+`html()` parses the entire source as Markdown and does not extract front matter. Use `render()` when you need metadata or heading IDs.
+
 ## Content Safety {#safety}
 
 The Markdown parser uses safe mode, but it is not a general-purpose HTML sanitizer. Treat documents as developer-owned content and map incoming route values to a fixed list of permitted documents rather than constructing paths from visitor input.

@@ -65,3 +65,65 @@ it('shows a greeting', function (): void {
 ```
 
 Ejecuta `arix tests` desde la raíz de la aplicación. Continúa con [enrutamiento](routing) para conocer las rutas dinámicas y los métodos HTTP.
+
+## Publicar un artículo {#article}
+
+Crea un primer artículo para el blog en `app/content/blog/first.md`:
+
+```markdown
+# Bienvenida
+
+Nuestro nuevo sitio web está en línea.
+```
+
+Crea `app/Controllers/BlogController.php` para leer el artículo y pasarlo a una vista:
+
+```php
+<?php
+
+declare(strict_types=1);
+
+namespace App\Controllers;
+
+use Arix\Facades\Markdown;
+use Arix\Views\Contracts\View;
+
+class BlogController
+{
+    public function show(): View
+    {
+        return view('article', [
+            'title' => 'Blog',
+            'content' => Markdown::html('blog/first.md'),
+        ]);
+    }
+}
+```
+
+Añade la importación del controlador y la ruta en `app/routes.php`, conservando las rutas existentes:
+
+```php
+use App\Controllers\BlogController;
+
+Route::get('/blog', [BlogController::class, 'show']);
+```
+
+Crea `app/views/article.arix.php`:
+
+```blade
+@extends('layouts.main')
+
+@section('content')
+    <article>{!! $content !!}</article>
+@endsection
+```
+
+Usa salida sin escapar solo para contenido confiable propiedad del desarrollador. Visita `/blog` y añade una prueba a `tests/Feature/HelloTest.php`:
+
+```php
+it('shows the article', function (): void {
+    $this->get('/blog')->assertOk()->assertSee('Nuestro nuevo sitio web está en línea.');
+});
+```
+
+Este ejemplo muestra un artículo concreto. Ejecuta `arix tests` de nuevo y continúa con [Markdown](markdown) para conocer los metadatos y [despliegue](deployment) para publicar el sitio.

@@ -62,6 +62,27 @@ Para mantener estable un enlace cuando cambia el nombre de un encabezado, declar
 
 Los encabezados sin ID explícito reciben uno generado. Escapa títulos e IDs al mostrarlos en una plantilla.
 
+## Metadatos de artículos {#article-metadata}
+
+Un documento puede comenzar con metadatos YAML. Por ejemplo, guarda este contenido en `app/content/blog/first-post.md`:
+
+```markdown
+---
+title: Un primer artículo
+excerpt: Una introducción al sitio.
+publishedAt: 2026-11-04
+---
+# Un primer artículo
+
+Bienvenido al sitio.
+```
+
+`Markdown::render('blog/first-post.md')` devuelve el mapa de metadatos en `$document->frontmatter` y convierte el cuerpo en `$document->html`. Valida los campos y sus tipos en tu aplicación antes de usarlos. El blog de este sitio exige título, resumen y fecha de publicación válida.
+
+El analizador admite un subconjunto de YAML con mapas, secuencias, valores entrecomillados o simples y secuencias en línea. Si el YAML es inválido o utiliza sintaxis no admitida, `frontmatter` es `null` y el contenido original permanece en el documento renderizado. Un documento sin cabecera también devuelve `null`; un bloque vacío válido devuelve un arreglo vacío. Comprueba los campos requeridos antes de usar los metadatos.
+
+`html()` convierte todo el contenido como Markdown y no separa los metadatos. Usa `render()` cuando necesites metadatos o identificadores de encabezados.
+
 ## Seguridad del contenido {#safety}
 
 El analizador Markdown usa modo seguro, pero no es un sanitizador HTML de propósito general. Trata los documentos como contenido del desarrollador y asigna los valores de ruta a una lista fija de documentos permitidos en lugar de construir rutas a partir de entradas del visitante.
