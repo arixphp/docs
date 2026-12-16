@@ -6,43 +6,52 @@ namespace App\Controllers;
 
 use App\Services\ArticleManager;
 use Arix\Constants\HttpStatusCode;
-use Arix\Facades\Markdown;
 use Arix\Http\HttpException;
 use Arix\HttpFoundation\Request;
 use Arix\Views\Contracts\View;
 
+use function is_string;
+
 class BlogController
 {
-    public function __construct(private readonly ArticleManager $articles) {}
-
     public function index(Request $request): View
     {
+        $page = $request->query->all()['page'] ?? '1';
+
+        if (! is_string($page) || filter_var($page, FILTER_VALIDATE_INT, ['options' => ['min_range' => 1]]) === false) {
+            throw new HttpException(HttpStatusCode::NOT_FOUND, trans('blog.article_not_found'));
+        }
+
+        $articles = new ArticleManager()->published($this->locale($request))->paginate(12, (int) $page);
+
+        if ($articles->page > $articles->lastPage) {
+            throw new HttpException(HttpStatusCode::NOT_FOUND, trans('blog.article_not_found'));
+        }
+
         return view('blog.index', [
             'title' => trans('blog.title'),
             'description' => trans('blog.description'),
-            'articles' => $this->articles->list($this->locale($request)),
+            'articles' => $articles,
         ]);
     }
 
     public function show(Request $request): View
     {
-        $language = $this->locale($request);
-        $article = $this->articles->find((string) $request->attributes->get('slug'), $language);
+        $article = new ArticleManager()->published($this->locale($request))->find((string) $request->attributes->get('slug'));
 
         if ($article === null) {
             throw new HttpException(HttpStatusCode::NOT_FOUND, trans('blog.article_not_found'));
         }
 
-        $document = Markdown::render($article['path']);
-        $contents = array_filter($document->headings, static fn ($heading): bool => $heading->level === 2);
+        $document = $article->render();
 
         return view('blog.article', [
-            'title' => $article['title'],
-            'description' => $article['excerpt'],
-            'publishedAt' => $article['publishedAt'],
+            'title' => $article->get('title'),
+            'description' => $article->get('excerpt'),
+            'publishedAt' => $article->get('publishedAt'),
             'content' => $document->html,
-            'contentLanguage' => $language,
-            'contents' => $contents,
+            'contentLanguage' => $article->locale,
+            'contents' => $document->headings(2),
         ]);
     }
 

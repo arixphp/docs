@@ -83,8 +83,62 @@ The parser accepts a subset of YAML, including mappings, sequences, quoted and p
 
 `html()` parses the entire source as Markdown and does not extract front matter. Use `render()` when you need metadata or heading IDs.
 
+For a known relative path, `Markdown::document($path)` returns a document
+entry, while `Markdown::metadata($path)` reads only the YAML header. The
+metadata method returns `null` when the header is absent and `[]` when it is
+empty. A delimited header with invalid YAML throws
+`Arix\Markdown\InvalidFrontmatter`. An opening delimiter without a closing one
+is treated as Markdown. `Markdown::exists($path)` returns `false` for a missing
+file and raises an error for invalid or unreadable paths.
+`DocumentNotFound` and `InvalidFrontmatter` extend
+`Arix\Exceptions\CoreRuntimeException`.
+
 ## Content Safety {#safety}
 
 The Markdown parser uses safe mode, but it is not a general-purpose HTML sanitizer. Treat documents as developer-owned content and map incoming route values to a fixed list of permitted documents rather than constructing paths from visitor input.
 
 When rendering the converted HTML, use raw template output only for content whose source and handling you trust. Ordinary escaped template output displays HTML tags as text.
+
+Markdown paths are case-sensitive and relative to the content root. The content root and its descendants cannot be symbolic links. For collection routes, pass the visitor-provided slug to `find()` and specify the collection in your PHP code.
+
+## Query collections {#collections}
+
+`Markdown::collection('blog')` scans direct children of `app/content/blog/`
+on demand. Add `locale('en')` to read from `app/content/en/blog/`. The filename
+without `.md` becomes the slug. Use lowercase names such as `first-post.md`.
+Collection listings skip links, subdirectories, and filenames that do not
+match the slug format.
+
+```php
+use Arix\Facades\Markdown;
+
+$blog = Markdown::collection('blog')->locale('en');
+$page = $blog->orderByDesc('publishedAt')->paginate(12);
+$article = $blog->find('deploy-arix-hostinger-github');
+$html = $article?->render()->html;
+```
+
+Use `where($key, $value)` to filter metadata by strict equality,
+`whereContains($key, $value)` to match an item in a YAML list, or
+`filter($callback)` for a rule such as excluding drafts and future publication
+dates. Queries are immutable. Each chained call returns a new query. Filters
+apply to `get()`, `first()`, `count()`, `paginate()`, and `find()`.
+
+Use `orderBy()` or `orderByDesc()` to sort by a metadata key. Numbers sort
+numerically and strings sort lexically. Missing or unsupported values sort
+last in either direction, and slugs break ties.
+
+Pagination starts at page 1. A page provides `items`, `total`, `page`,
+`perPage`, `lastPage`, `hasPrevious()`, and `hasNext()`. A request past the
+last page returns an empty item list. The controller validates page numbers
+from the request and builds navigation links.
+
+`find()` reads the matching file's header directly. The guide uses
+`fallback('en')` when a translation is missing. A filter rejection, invalid
+YAML, or a read error does not trigger fallback. Listings stay in the selected
+locale.
+
+A collection entry exposes `slug`, `path`, `locale`, and `frontmatter`.
+Use `has($key)` or `get($key, $default)` to access metadata. Call `render()`
+when you need the HTML, and use `$entry->render()->headings(2)` for a table of
+contents with level-two headings.
