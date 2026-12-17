@@ -71,7 +71,7 @@
         "FastRoute/RouteParser.php": "b3d7ba3829ce534a2929e778898aa478edb6d08d0183655d869c5ff601451296",
         "FastRoute/RouteParser/Std.php": "2d349cd779da7a36db4c7e1a2c68ce1821253c09a810785b0c13e1bd0771f261",
         "FastRoute/functions.php": "6b55310ab67a6d4e5bae9583dc7daa27464a765221331c24ebab17a30d6c4fc7",
-        "Http/Client/HostPolicy.php": "4504b1bc2f883678205923b91671fc062b0455c7e0ce4a4929915f466ca2b56b",
+        "Http/Client/HostPolicy.php": "90aac4783082d4afc129b9c858371af6f79df0df49db2fb415b7b66c50838d16",
         "Http/Client/Http.php": "242f6aeb1d9982c1644a85cefcf9678d1e5d85cf79009763f9632e1e8d4ec4bb",
         "Http/Client/HttpClientException.php": "df05bf3893b8dbb0db987491a8e61713529919252b9f01e4eae0bd4eae72f93a",
         "Http/Client/Response.php": "c2339616cba788d287769191b74292f0a05f56c5dd678b1c6855d7f905903e26",
@@ -206,8 +206,9 @@
         "HttpFoundation/UriSigner.php": "b04ab753fdda3446af05642726896733db4259c16b429efdfee9c231ac8da11e",
         "HttpFoundation/UrlHelper.php": "05c511c159a5ba712f2bb89c97ea7cfcbd67c4138ef73cf6a16d4a7a327e76ca",
         "Localization/Translator.php": "516ac67a09c782c7cfdfa9152d86a9dd20738e71e68ec1995b8fefec17165917",
-        "Markdown/Collection.php": "044428d7a04efbefeb1f250a1e1672dc5f5b9da09f8ca69dd50d95b565964809",
+        "Markdown/Collection.php": "2226394af6b52e727cf1bfa5bf0020a6fbbb5f707eea15042d20dafbb26f72ce",
         "Markdown/Document.php": "b17fff408718eaa62369d3b41d72823d708e6b750d2015e9fed6974e32d4e614",
+        "Markdown/DocumentComparator.php": "131269a287395d7776fc119e440d710eafa68796aaa3e6b66dfc35cbcdef0ac2",
         "Markdown/DocumentNotFound.php": "2b80ead7f5c7648e3cef4a37b0e52b69b896c0e92a5a46a6b8e54040867ea39d",
         "Markdown/DocumentReader.php": "51a4276df307fcaff466ed8792398a714176fca8c59af21c7c5b80f6e4058329",
         "Markdown/Frontmatter.php": "8231d19543159b3f8266d2fd0deafb458b9b66e3cd59b54df883598ea07e8ecd",
@@ -278,5 +279,5 @@
         "imports.json": "2004aa294fcf328c687f1bc591a166567497113f167da2f288de5c2a5805d936",
         "stubs/error.html": "e83a401a6856aa86eb6483c6a31249b57d945594228ec9c5a594f68c67b09fe1"
     },
-    "id": "22e0118c62ffbcc855430f6d6634eb722dac852b3842ac3062a43533a99ff184"
+    "id": "62f76fb15f4826c66ee2c8d0f1c4b2c9dad31b49de72b45e643ae9b28411c93f"
 }
